@@ -30,3 +30,5 @@ load-tests/*.log
 load-tests/html-report/
 .DS_Store
 Thumbs.db
+/skills/
+/.*/skills/
