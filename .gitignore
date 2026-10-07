@@ -17,3 +17,5 @@ dist/
 Thumbs.db
 /skills/
 /.*/skills/
+.venv-ci/
+reports/
