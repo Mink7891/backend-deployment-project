@@ -1,4 +1,4 @@
-"""HTTP-уровень: авторизация, валидация, формат ошибок, Swagger и метрики."""
+"""HTTP-уровень: авторизация, валидация, формат ошибок и Swagger."""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -72,9 +72,7 @@ def test_invalid_input_is_rejected_before_dispatch(client):
     assert client.dispatcher.usecases == []
 
 
-def test_swagger_openapi_and_metrics_are_public(client):
+def test_swagger_and_openapi_are_public(client):
     assert client.get("/docs").status_code == 200
     paths = client.get("/openapi.json").json()["paths"]
     assert "/watchlists/{watchlist_id}/items" in paths
-    client.post("/watchlists", json={"name": "Games"}, headers=HEADERS)
-    assert "http_requests_total" in client.get("/metrics").text

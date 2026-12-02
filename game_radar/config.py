@@ -1,5 +1,4 @@
 import os
-import tempfile
 from urllib.parse import quote
 
 from dotenv import load_dotenv
@@ -47,14 +46,6 @@ class Settings:
         # Идентификатор магазина Steam в CheapShark и валюта цен CheapShark.
         self.STEAM_STORE_ID = os.environ.get("STEAM_STORE_ID", "1")
         self.CURRENCY = os.environ.get("CURRENCY", "USD")
-
-        # Файл-пульс worker'а для healthcheck контейнера и период его обновления.
-        self.WORKER_HEARTBEAT_PATH = os.environ.get(
-            "WORKER_HEARTBEAT_PATH", os.path.join(tempfile.gettempdir(), "worker-heartbeat")
-        )
-        self.WORKER_HEARTBEAT_INTERVAL_SECONDS = int(
-            os.environ.get("WORKER_HEARTBEAT_INTERVAL_SECONDS", "30")
-        )
 
 
 settings = Settings()

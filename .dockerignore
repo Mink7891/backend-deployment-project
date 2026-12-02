@@ -11,9 +11,5 @@ venv
 **/*.pyc
 *.sqlite*
 tests
-monitoring
-Jenkinsfile
 .venv-ci
 reports
-load-tests
-scripts
