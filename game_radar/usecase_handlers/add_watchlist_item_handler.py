@@ -31,13 +31,16 @@ class AddWatchlistItemHandler:
 
     async def handle(self, usecase: AddWatchlistItemUseCase, session: AsyncSession) -> ItemResponse:
         async with session.begin():
-            # Проверяем локальное состояние до обращения к внешнему API.
+            # Проверяем список до обращения к внешнему API.
             if await self.watchlist_repo.get(session, usecase.watchlist_id) is None:
                 raise watchlist_not_found()
+
+            # refresh блокирует игру до конца транзакции, поэтому параллельный запрос
+            # с той же игрой увидит уже созданную позицию и получит 409.
+            await self.refresh_service.refresh(session, usecase.game_id)
             if await self.item_repo.get_by_game(session, usecase.watchlist_id, usecase.game_id):
                 raise game_already_in_watchlist()
 
-            await self.refresh_service.refresh(session, usecase.game_id)
             item = await self.item_repo.create(
                 session,
                 usecase.watchlist_id,

@@ -1,15 +1,7 @@
 .git
-.github
 .env
 .env.*
-!.env.example
 .venv
 venv
-.cache
-.local
 **/__pycache__
 **/*.pyc
-*.sqlite*
-tests
-.venv-ci
-reports

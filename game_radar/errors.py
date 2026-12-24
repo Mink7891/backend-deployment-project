@@ -12,13 +12,11 @@ class ServiceError(Exception):
         status: int,
         title: str,
         detail: str,
-        **extensions: str,
     ) -> None:
         self.code = code
         self.status = status
         self.title = title
         self.detail = detail
-        self.extensions = extensions
         super().__init__(detail)
 
 

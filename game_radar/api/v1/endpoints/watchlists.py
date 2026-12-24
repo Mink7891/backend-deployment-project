@@ -143,7 +143,6 @@ async def refresh_watchlist(
     "/{watchlist_id}/items",
     response_model=ItemResponse,
     status_code=status.HTTP_201_CREATED,
-    tags=["Items"],
     operation_id="addWatchlistItem",
     summary="Добавить игру",
     description="Добавление уникальной игры в список и проверка порога цены.",
@@ -167,7 +166,6 @@ async def add_watchlist_item(
 @router.patch(
     "/{watchlist_id}/items/{item_id}",
     response_model=ItemResponse,
-    tags=["Items"],
     operation_id="updateWatchlistItem",
     summary="Изменить порог",
     description="Обновление targetPrice и/или steamOnly; пустое тело и null запрещены.",
@@ -192,7 +190,6 @@ async def update_watchlist_item(
 @router.delete(
     "/{watchlist_id}/items/{item_id}",
     status_code=status.HTTP_204_NO_CONTENT,
-    tags=["Items"],
     operation_id="deleteWatchlistItem",
     summary="Удалить игру из списка",
     responses=get_error_responses(401, 404, 422),
@@ -211,7 +208,6 @@ async def delete_watchlist_item(
 @router.get(
     "/{watchlist_id}/notifications",
     response_model=list[NotificationResponse],
-    tags=["Notifications"],
     operation_id="getNotifications",
     summary="Журнал уведомлений",
     description="Записи переходов через порог цены, новые первыми; limit/offset.",

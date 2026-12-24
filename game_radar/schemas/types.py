@@ -1,4 +1,4 @@
-"""Precise reusable scalar types for generated request models and route parameters."""
+"""Общие типы полей запросов и параметров маршрутов."""
 
 from decimal import Decimal
 from typing import Annotated

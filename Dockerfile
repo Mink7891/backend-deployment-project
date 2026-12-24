@@ -6,15 +6,11 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt \
-    && addgroup --system app \
-    && adduser --system --ingroup app app
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY main.py alembic.ini ./
 COPY game_radar ./game_radar
 COPY migrations ./migrations
-
-USER app
 
 EXPOSE 8000
 

@@ -24,5 +24,4 @@ class GetHealthHandler:
             status="ok",
             database="ready",
             price_source=self.price_source,
-            mock_prices_are_fictional=self.price_source == "mock",
         )

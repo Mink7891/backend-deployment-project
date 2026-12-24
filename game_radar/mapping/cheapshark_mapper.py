@@ -1,4 +1,4 @@
-"""Pure mappings from CheapShark JSON into immutable provider data."""
+"""Преобразование JSON CheapShark в данные провайдера."""
 
 from decimal import Decimal
 

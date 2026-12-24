@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from game_radar.config import settings
+from game_radar.config import STEAM_STORE_ID
 from game_radar.errors import game_not_found
 from game_radar.schemas.price_provider import ProviderGame, ProviderOffer
 
@@ -32,7 +32,7 @@ class MockPriceApi:
                         Decimal("0.000001")
                     ),
                 )
-                for store_id, price in ((settings.STEAM_STORE_ID, steam_price), ("7", other_price))
+                for store_id, price in ((STEAM_STORE_ID, steam_price), ("7", other_price))
             )
             self.games[game_id] = ProviderGame(
                 id=game_id,

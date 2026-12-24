@@ -62,18 +62,7 @@ Worker начинает обновлять цены после того, как 
 ## Docker-образ
 
 `Dockerfile` устанавливает зависимости и копирует код в образ на базе Python 3.12.
-API и worker запускаются из этого образа от пользователя `app`.
-
-## Проверка кода
-
-```powershell
-python -m venv .venv
-.venv\Scripts\pip install -r requirements-dev.txt
-.venv\Scripts\ruff check .
-.venv\Scripts\python -m pytest
-```
-
-В тестах используются заглушки базы данных и источника цен.
+API и worker запускаются из одного образа.
 
 ## Основные endpoints
 
@@ -105,4 +94,4 @@ python -m venv .venv
 `PRICE_SOURCE=mock` и добавить игру из примера. Предложение Steam за `3.99`
 достигнет порога `4.00`, и в журнале появится одна запись.
 
-Ошибки возвращаются в формате Problem Details (RFC 9457).
+Ошибки возвращаются в формате Problem Details (RFC 9457, `application/problem+json`).

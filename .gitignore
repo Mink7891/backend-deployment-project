@@ -15,7 +15,6 @@ dist/
 *.db-wal
 .DS_Store
 Thumbs.db
+# Личные локальные инструменты, не публикуются.
 /skills/
 /.*/skills/
-.venv-ci/
-reports/
